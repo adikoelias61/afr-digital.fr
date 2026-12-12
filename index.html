@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFR DIGITAL — Sites vitrines, boutiques & visibilité locale</title>
+  <meta name="description" content="Création de sites web clairs, rapides et orientés contacts pour artisans, créateurs et indépendants en France." />
+  <style>
+    :root {
+      --bg: #0f141c;
+      --surface: #171f2b;
+      --text: #f3f5f8;
+      --muted: #a9b4c4;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.04em; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #071018;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+    .btn:hover { background: var(--accent-dark); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero { padding: 64px 0 48px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    section { padding: 44px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .price { font-size: 1.35rem; font-weight: 700; color: var(--accent); margin: 10px 0; }
+    .card p, li { color: var(--muted); font-size: 0.96rem; }
+    ul { padding-left: 18px; margin-top: 10px; }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">AFR DIGITAL</div>
+      <a class="btn" href="https://wa.me/33748496150" target="_blank" rel="noopener">Échanger sur WhatsApp</a>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top:none;">
+        <h1>Des sites web clairs et rapides pour transformer vos visites en vrais clients.</h1>
+        <p class="lead">
+          Conception de sites vitrines, boutiques et visibilité locale pour artisans, créateurs et indépendants en France — pensés pour mettre votre savoir-faire en valeur et faciliter la prise de contact.
+        </p>
+        <div class="actions">
+          <a class="btn" href="mailto:contact@afr-digital.fr?subject=Demande%20de%20devis%20AFR%20DIGITAL">Demander un devis gratuit</a>
+          <a class="btn btn-outline" href="#offres">Voir les offres</a>
+        </div>
+      </section>
+
+      <section id="offres">
+        <h2>Offres principales</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Site vitrine</h3>
+            <div class="price">À partir de 790 €</div>
+            <p>Présentation claire de votre activité, structure pensée mobile et formulaire/contact direct.</p>
+            <ul>
+              <li>Jusqu'à 5 pages structurées</li>
+              <li>Mise en page responsive</li>
+              <li>Bases SEO propres</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Boutique e-commerce</h3>
+            <div class="price">À partir de 1 290 €</div>
+            <p>Vendez vos créations ou produits en ligne avec un parcours d'achat simple et rassurant.</p>
+            <ul>
+              <li>Catalogue et fiches produits</li>
+              <li>Paiement et livraison configurés</li>
+              <li>Prise en main guidée</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Combo Site + Boutique</h3>
+            <div class="price">À partir de 1 690 €</div>
+            <p>Idéal pour allier présentation de marque/atelier et vente directe en ligne.</p>
+            <ul>
+              <li>Identité éditoriale cohérente</li>
+              <li>Vitrine + espace boutique</li>
+              <li>Accompagnement pas à pas</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact direct</h2>
+        <div class="contact-box">
+          <p><strong>Téléphone :</strong> +33 7 48 49 61 50</p>
+          <p><strong>E-mail :</strong> contact@afr-digital.fr</p>
+          <p><strong>Disponibilité :</strong> 7j/7 — réponse rapide sur votre projet</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2023 AFR DIGITAL — Tous droits réservés.
+    </footer>
+  </div>
+</body>
+</html>
