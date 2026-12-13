@@ -1,116 +1,127 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Année automatique
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Ligne de titre qui change toute seule pour attirer l'œil
+  let animationsActive = true;
+  const toggleMotionBtn = document.getElementById("toggle-motion");
+  if (toggleMotionBtn) {
+    toggleMotionBtn.addEventListener("click", () => {
+      animationsActive = !animationsActive;
+      document.body.classList.toggle("paused-motion", !animationsActive);
+      toggleMotionBtn.textContent = animationsActive ? "Pause animations" : "Reprendre animations";
+    });
+  }
+
+  // Phrases lumineuses qui changent automatiquement
   const phrases = [
-    "qui attire le regard et inspire confiance.",
-    "qui tourne avec des visuels vivants.",
-    "conçu pour transformer vos visites en clients."
+    "faire grandir votre activité.",
+    "donner vie à votre marque en ligne.",
+    "transformer vos visites en clients."
   ];
-  const rotatingEl = document.getElementById("rotating-text");
-  let phraseIndex = 0;
+  const rotatingEl = document.getElementById("rotating-phrase");
+  let phraseIdx = 0;
 
   if (rotatingEl) {
     setInterval(() => {
-      rotatingEl.classList.add("fade-out");
+      if (!animationsActive) return;
+      rotatingEl.classList.add("fade");
       setTimeout(() => {
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        rotatingEl.textContent = phrases[phraseIndex];
-        rotatingEl.classList.remove("fade-out");
-      }, 320);
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        rotatingEl.textContent = phrases[phraseIdx];
+        rotatingEl.classList.remove("fade");
+      }, 280);
     }, 3400);
   }
 
-  // Carrousel automatique de visuels/offres (avec bouton pause/lecture et points)
+  // Carrousel interactif de solutions numériques
   const slides = [
     {
-      badge: "Aperçu 01 • Site Vitrine",
-      title: "Une présentation claire qui retient l'attention",
-      desc: "Mise en page aérée, marges propres et boutons d'action visibles pour que personne ne quitte la page en diagonale."
+      pill: "MODULE 01 / 04",
+      metric: "⚡ Rapide & Mobile",
+      heading: "Vitrine Haute Conversion",
+      text: "Un design moderne, des zones lumineuses et des boutons d'action clairs pour capter l'attention dès les premières secondes.",
+      tags: ["Responsive", "Appel direct", "Sur mesure"]
     },
     {
-      badge: "Aperçu 02 • Boutique E-Commerce",
-      title: "Un parcours d'achat fluide et rassurant",
-      desc: "Mettez vos produits en avant avec des fiches lisibles, des visuels mis en valeur et un contact direct."
+      pill: "MODULE 02 / 04",
+      metric: "🛒 Parcours Fluide",
+      heading: "Boutique E-Commerce Sur Mesure",
+      text: "Mettez vos produits en avant avec une structure claire, des visuels soignés et une navigation simple sur téléphone.",
+      tags: ["Catalogue", "Fiches produits", "Conversion"]
     },
     {
-      badge: "Aperçu 03 • Mouvement & Vie",
-      title: "Des éléments animés qui guident le regard",
-      desc: "Défilement automatique des vitrines, transitions douces et appels à l'action mis en lumière au bon moment."
+      pill: "MODULE 03 / 04",
+      metric: "✨ Identité Forte",
+      heading: "Design & Mouvement Maîtrisés",
+      text: "Bannières animées, badges dynamiques et mise en page aérée pour éviter l'effet page figée ou bloc de texte.",
+      tags: ["Visuels vivants", "Marges propres", "Contrôle pause"]
+    },
+    {
+      pill: "MODULE 04 / 04",
+      metric: "📈 Visibilité",
+      heading: "SEO & Présence Locale",
+      text: "Structure propre et messages ciblés pour aider vos futurs clients à vous trouver et vous contacter sans friction.",
+      tags: ["Référencement", "WhatsApp & E-mail", "7j/7"]
     }
   ];
 
-  const badgeEl = document.getElementById("slide-badge");
-  const titleEl = document.getElementById("slide-title");
-  const descEl = document.getElementById("slide-desc");
-  const dotsContainer = document.getElementById("slide-dots");
-  const toggleBtn = document.getElementById("toggle-autoplay");
+  const screenEl = document.querySelector(".carousel-screen");
+  const pillEl = document.getElementById("slide-pill");
+  const metricEl = document.getElementById("slide-metric");
+  const headingEl = document.getElementById("slide-heading");
+  const textEl = document.getElementById("slide-text");
+  const tagsEl = document.getElementById("slide-tags");
+  const dotsEl = document.getElementById("carousel-dots");
+  const prevBtn = document.getElementById("prev-slide");
+  const nextBtn = document.getElementById("next-slide");
 
-  let currentSlide = 0;
-  let autoplay = true;
+  let activeSlide = 0;
 
-  function renderSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    const item = slides[currentSlide];
-    if (badgeEl) badgeEl.textContent = item.badge;
-    if (titleEl) titleEl.textContent = item.title;
-    if (descEl) descEl.textContent = item.desc;
+  function showSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    const item = slides[activeSlide];
 
-    if (dotsContainer) {
-      Array.from(dotsContainer.children).forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentSlide);
-      });
-    }
+    if (screenEl) screenEl.classList.add("switching");
+    setTimeout(() => {
+      if (pillEl) pillEl.textContent = item.pill;
+      if (metricEl) metricEl.textContent = item.metric;
+      if (headingEl) headingEl.textContent = item.heading;
+      if (textEl) textEl.textContent = item.text;
+      if (tagsEl) {
+        tagsEl.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
+      }
+      if (dotsEl) {
+        Array.from(dotsEl.children).forEach((d, idx) => {
+          d.classList.toggle("active", idx === activeSlide);
+        });
+      }
+      if (screenEl) screenEl.classList.remove("switching");
+    }, 160);
   }
 
-  if (dotsContainer && badgeEl && titleEl && descEl) {
+  if (dotsEl) {
     slides.forEach((_, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "dot-btn" + (idx === 0 ? " active" : "");
-      btn.setAttribute("aria-label", `Diapositive ${idx + 1}`);
-      btn.addEventListener("click", () => renderSlide(idx));
-      dotsContainer.appendChild(btn);
-    });
-
-    setInterval(() => {
-      if (autoplay) {
-        renderSlide(currentSlide + 1);
-      }
-    }, 3600);
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      autoplay = !autoplay;
-      toggleBtn.textContent = autoplay ? "Pause" : "Lecture";
+      btn.setAttribute("aria-label", `Voir le module ${idx + 1}`);
+      btn.addEventListener("click", () => showSlide(idx));
+      dotsEl.appendChild(btn);
     });
   }
 
-  // Apparition fluide des blocs quand on fait défiler
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealItems.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealItems.forEach((el) => observer.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  }
+  if (prevBtn) prevBtn.addEventListener("click", () => showSlide(activeSlide - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => showSlide(activeSlide + 1));
 
-  // Pré-remplissage du sujet d'e-mail par offre
+  setInterval(() => {
+    if (animationsActive) {
+      showSlide(activeSlide + 1);
+    }
+  }, 4000);
+
+  // Pré-remplissage sujet e-mail par offre
   document.querySelectorAll("[data-offer]").forEach((link) => {
     link.addEventListener("click", () => {
       const offer = link.getAttribute("data-offer");
