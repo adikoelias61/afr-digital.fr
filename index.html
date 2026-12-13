@@ -3,125 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AFR DIGITAL — Studio Web, E-Commerce & Visibilité</title>
-  <meta name="description" content="Sites vitrines, boutiques en ligne et visibilité digitale modernes, animés et orientés conversion." />
+  <title>AFR DIGITAL — Studio Web, E-Commerce & Visibilité Numérique</title>
+  <meta name="description" content="Sites professionnels, e-commerce, SEO, identité visuelle et solutions numériques sur mesure en France et en Europe." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
   <header>
     <div class="container nav">
       <a class="logo" href="#">AFR<span>.</span>DIGITAL</a>
       <nav class="nav-links">
+        <a href="#vitrine">Vitrine</a>
         <a href="#offres">Offres</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary pulse-cta" href="https://wa.me/33748496150" target="_blank" rel="noopener">WhatsApp direct</a>
+      <div class="header-actions">
+        <button id="toggle-motion" type="button" class="chip-btn">Pause animations</button>
+        <a class="btn btn-primary glow-btn" href="https://wa.me/33748496150" target="_blank" rel="noopener">WhatsApp direct</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero container">
-      <div>
+    <section id="vitrine" class="hero container">
+      <div class="hero-left">
         <div class="live-pill">
           <span class="dot"></span>
-          <span>Studio Web & E-Commerce</span>
+          <span>Studio 100 % Numérique • France & Europe</span>
         </div>
+
         <h1>
-          Un site moderne
-          <span id="rotating-text" class="rotating-line">qui attire le regard et inspire confiance.</span>
+          Des solutions digitales lumineuses pour
+          <span id="rotating-phrase" class="neon-text">faire grandir votre activité.</span>
         </h1>
+
         <p class="hero-copy">
-          Fini les pages ternes et figées : nous créons des sites clairs, vivants et bien espacés pour mettre en valeur votre activité et déclencher de vrais contacts.
+          Sites vitrines, boutiques e-commerce, identité visuelle et référencement : nous créons des expériences web vivantes, fluides et conçues pour convertir vos visiteurs en clients.
         </p>
+
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:contact@afr-digital.fr?subject=Demande%20de%20devis%20AFR%20DIGITAL">Demander un devis</a>
-          <a class="btn btn-secondary" href="#offres">Voir les formules</a>
+          <a class="btn btn-primary glow-btn" href="mailto:contact@afr-digital.fr?subject=Demande%20de%20devis%20AFR%20DIGITAL">
+            Demander un devis gratuit →
+          </a>
+          <a class="btn btn-secondary" href="#offres">Voir nos formules</a>
+        </div>
+
+        <div class="marquee-box" aria-label="Expertises numériques">
+          <div class="marquee-track">
+            <span>✦ Sites professionnels</span>
+            <span>✦ E-Commerce</span>
+            <span>✦ SEO & Visibilité</span>
+            <span>✦ Identité visuelle</span>
+            <span>✦ Réseaux sociaux</span>
+            <span>✦ Conseil digital</span>
+            <span>✦ Sites professionnels</span>
+            <span>✦ E-Commerce</span>
+            <span>✦ SEO & Visibilité</span>
+            <span>✦ Identité visuelle</span>
+          </div>
         </div>
       </div>
 
-      <aside class="showcase-card float-box" aria-label="Aperçu animé des solutions AFR DIGITAL">
-        <div class="slide-stage">
-          <div>
-            <span id="slide-badge" class="slide-visual-badge">Aperçu 01 • Site Vitrine</span>
-            <h2 id="slide-title" class="slide-title">Une présentation claire qui retient l'attention</h2>
-            <p id="slide-desc" class="slide-desc">Mise en page aérée, marges propres et boutons d'action visibles pour que personne ne quitte la page en diagonale.</p>
+      <aside class="stage-panel" aria-label="Carrousel interactif des solutions AFR DIGITAL">
+        <div class="floating-tag tag-tl">WEB DESIGN</div>
+        <div class="floating-tag tag-tr">E-COMMERCE</div>
+        <div class="floating-tag tag-bl">SEO &amp; VISIBILITÉ</div>
+        <div class="floating-tag tag-br">BRANDING</div>
+
+        <div class="carousel-screen">
+          <div class="carousel-top">
+            <span id="slide-pill" class="slide-pill">MODULE 01 / 04</span>
+            <span id="slide-metric" class="slide-metric">⚡ Rapide &amp; Mobile</span>
+          </div>
+
+          <h2 id="slide-heading" class="slide-heading">Vitrine Haute Conversion</h2>
+          <p id="slide-text" class="slide-text">
+            Un design moderne, des zones lumineuses et des boutons d'action clairs pour capter l'attention dès les premières secondes.
+          </p>
+
+          <div class="slide-tags" id="slide-tags">
+            <span>Responsive</span>
+            <span>Appel direct</span>
+            <span>Sur mesure</span>
           </div>
         </div>
-        <div class="slide-controls">
-          <div id="slide-dots" class="dots"></div>
-          <button id="toggle-autoplay" type="button" class="mini-btn">Pause</button>
+
+        <div class="carousel-footer">
+          <button id="prev-slide" type="button" class="nav-arrow" aria-label="Slide précédent">←</button>
+          <div id="carousel-dots" class="dots"></div>
+          <button id="next-slide" type="button" class="nav-arrow" aria-label="Slide suivant">→</button>
         </div>
       </aside>
     </section>
 
-    <section id="offres" class="container reveal">
+    <section id="offres" class="container">
       <div class="section-head">
-        <div class="section-kicker">Formules claires</div>
-        <h2>Des offres pensées pour convertir</h2>
-        <p>Choisissez la formule adaptée à votre projet, avec une structure claire sur mobile et ordinateur.</p>
+        <div class="section-kicker">Ce que nous faisons</div>
+        <h2>Des offres claires, modernes et orientées résultats</h2>
+        <p>Chaque projet est pensé pour donner une image numérique forte et déclencher des prises de contact concrètes.</p>
       </div>
 
       <div class="grid-3">
         <article class="card">
           <div>
-            <span class="tag">Visibilité</span>
+            <span class="tag">Présence &amp; Image</span>
             <h3>Site Vitrine</h3>
             <div class="price">790 € <span>/ à partir de</span></div>
-            <p>Présentez votre activité, vos services et vos coordonnées avec un rendu soigné.</p>
+            <p>Présentez votre activité, vos services et votre univers avec une interface fluide et lumineuse.</p>
             <ul class="features">
-              <li>Jusqu'à 5 pages structurées</li>
-              <li>Mise en page propre mobile & PC</li>
-              <li>Boutons WhatsApp & e-mail directs</li>
+              <li>Pages structurées &amp; design réactif</li>
+              <li>Boutons WhatsApp &amp; devis directs</li>
+              <li>Bases SEO propres</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" data-offer="Site Vitrine" href="mailto:contact@afr-digital.fr">Choisir cette offre</a>
+          <a class="btn btn-secondary" data-offer="Site Vitrine" href="mailto:contact@afr-digital.fr">Commander ce format</a>
         </article>
 
         <article class="card featured">
           <div>
-            <span class="tag">Recommandé</span>
+            <span class="tag">Solution Complète</span>
             <h3>Combo Site + Boutique</h3>
             <div class="price">1 690 € <span>/ à partir de</span></div>
-            <p>Alliez vitrine de marque et vente en ligne dans un parcours complet et fluide.</p>
+            <p>Alliez vitrine de marque, éléments interactifs et vente directe de vos produits ou services.</p>
             <ul class="features">
               <li>Vitrine complète + espace boutique</li>
-              <li>Visuels et fiches produits clairs</li>
-              <li>Accompagnement pas à pas</li>
+              <li>Fiches produits claires &amp; rassurantes</li>
+              <li>Accompagnement jusqu'à la mise en ligne</li>
             </ul>
           </div>
-          <a class="btn btn-primary pulse-cta" data-offer="Combo Site + Boutique" href="mailto:contact@afr-digital.fr">Demander un devis</a>
+          <a class="btn btn-primary glow-btn" data-offer="Combo Site + Boutique" href="mailto:contact@afr-digital.fr">Demander un devis</a>
         </article>
 
         <article class="card">
           <div>
-            <span class="tag">E-Commerce</span>
-            <h3>Boutique en Ligne</h3>
+            <span class="tag">Vente en Ligne</span>
+            <h3>Boutique E-Commerce</h3>
             <div class="price">1 290 € <span>/ à partir de</span></div>
-            <p>Vendez vos produits ou créations avec une boutique claire et rassurante.</p>
+            <p>Lancez une boutique en ligne lisible, rapide et pensée pour faciliter les commandes.</p>
             <ul class="features">
-              <li>Catalogue et catégories structurés</li>
-              <li>Paiement et livraison configurés</li>
+              <li>Catalogue &amp; catégories organisés</li>
+              <li>Parcours d'achat clair &amp; rassurant</li>
               <li>Prise en main guidée</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" data-offer="Boutique en Ligne" href="mailto:contact@afr-digital.fr">Choisir cette offre</a>
+          <a class="btn btn-secondary" data-offer="Boutique E-Commerce" href="mailto:contact@afr-digital.fr">Commander ce format</a>
         </article>
       </div>
     </section>
 
-    <section id="contact" class="container reveal">
-      <div class="contact-box">
+    <section id="contact" class="container">
+      <div class="cta-banner">
         <div>
-          <h2>Prêt à lancer votre site ?</h2>
-          <p>Échangeons directement sur votre projet pour cadrer le bon format et le budget.</p>
-          <div class="contact-info">
+          <h2>Vous voulez ce niveau de dynamisme sur votre site ?</h2>
+          <p>Parlez-nous de votre projet : nous mettons en place une vitrine ou une boutique qui reflète vraiment votre activité.</p>
+          <div class="contact-meta">
             <strong>Tél :</strong> +33 7 48 49 61 50 &nbsp;•&nbsp;
             <strong>E-mail :</strong> contact@afr-digital.fr &nbsp;•&nbsp;
             <strong>Dispo :</strong> 7j/7
           </div>
         </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary" href="https://wa.me/33748496150" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <div class="cta-actions">
+          <a class="btn btn-primary glow-btn" href="https://wa.me/33748496150" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
           <a class="btn btn-secondary" href="mailto:contact@afr-digital.fr?subject=Projet%20AFR%20DIGITAL">Envoyer un e-mail</a>
         </div>
       </div>
