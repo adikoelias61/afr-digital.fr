@@ -5,401 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AFR DIGITAL — Studio Web, E-Commerce & Visibilité Locale</title>
   <meta name="description" content="Conception de sites web vitrines, boutiques en ligne et visibilité locale pour entrepreneurs, créateurs et artisans." />
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-light: #ccfbf1;
-      --border: #e2e8f0;
-      --shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.05em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.96rem;
-      text-decoration: none;
-      transition: 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 48px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-light);
-      color: var(--accent-hover);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-    }
-
-    .hero-copy {
-      color: var(--muted);
-      font-size: 1.06rem;
-      margin-bottom: 26px;
-      max-width: 600px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .trust-row {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .trust-row strong {
-      color: var(--text);
-      display: block;
-      font-size: 1.05rem;
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .hero-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-    }
-
-    .check-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 20px;
-      font-size: 0.94rem;
-    }
-
-    .check-list li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 700;
-      margin-right: 6px;
-    }
-
-    /* Sections */
-    section {
-      padding: 60px 0;
-    }
-
-    .section-head {
-      max-width: 650px;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card.featured {
-      border: 2px solid var(--accent);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--text);
-      margin-bottom: 12px;
-      width: fit-content;
-    }
-
-    .card.featured .tag {
-      background: var(--accent-light);
-      color: var(--accent-hover);
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .price {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text);
-      margin: 10px 0 12px;
-    }
-
-    .price span {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .features {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      margin-bottom: 22px;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .features li::before {
-      content: "• ";
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    /* Process */
-    .process-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 30px;
-      height: 30px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .process-step h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .process-step p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Contact banner */
-    .cta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .cta-box h2 {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-      color: var(--muted);
-      max-width: 580px;
-    }
-
-    .contact-meta {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 36px;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
@@ -442,7 +48,7 @@
           <li>Boutons d'action directs (appel, WhatsApp, e-mail)</li>
           <li>Chargement rapide et bases SEO propres</li>
         </ul>
-        <a class="btn btn-primary" style="width:100%;" href="#contact">Lancer mon projet</a>
+        <a class="btn btn-primary full-width" href="#contact">Lancer mon projet</a>
       </aside>
     </section>
 
@@ -467,7 +73,7 @@
               <li>Optimisation SEO de base</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="mailto:contact@afr-digital.fr?subject=Devis%20Site%20Vitrine">Choisir Site Vitrine</a>
+          <a class="btn btn-secondary" data-offer="Site Vitrine" href="mailto:contact@afr-digital.fr">Choisir Site Vitrine</a>
         </article>
 
         <article class="card featured">
@@ -483,7 +89,7 @@
               <li>Accompagnement de prise en main</li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="mailto:contact@afr-digital.fr?subject=Devis%20Combo%20Site%20et%20Boutique">Demander cette formule</a>
+          <a class="btn btn-primary" data-offer="Combo Site + Boutique" href="mailto:contact@afr-digital.fr">Demander cette formule</a>
         </article>
 
         <article class="card">
@@ -499,7 +105,7 @@
               <li>Guide d'utilisation pratique</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="mailto:contact@afr-digital.fr?subject=Devis%20Boutique%20E-Commerce">Choisir E-Commerce</a>
+          <a class="btn btn-secondary" data-offer="Boutique E-Commerce" href="mailto:contact@afr-digital.fr">Choisir E-Commerce</a>
         </article>
       </div>
     </section>
@@ -541,7 +147,7 @@
             <strong>Dispo :</strong> 7j/7
           </div>
         </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="cta-actions">
           <a class="btn btn-primary" href="https://wa.me/33748496150" target="_blank" rel="noopener">Message WhatsApp</a>
           <a class="btn btn-secondary" href="mailto:contact@afr-digital.fr?subject=Projet%20web%20AFR%20DIGITAL">Envoyer un e-mail</a>
         </div>
@@ -551,8 +157,10 @@
 
   <footer>
     <div class="container">
-      © 2022 AFR DIGITAL — Création web, e-commerce et visibilité digitale.
+      © <span id="year">2026</span> AFR DIGITAL — Création web, e-commerce et visibilité digitale.
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
